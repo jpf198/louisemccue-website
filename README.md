@@ -5,12 +5,35 @@ A static author website for Louise McCue.
 - `index.html` — homepage
 - `about.html` — about Louise
 - `book.html` — debut book updates
+- `newsletter.html` — mailing list signup
+- `contact.html` — contact form
+- `messages.html` — private contact-message inbox
 - `styles.css` — shared responsive styles
 
 To preview locally, run `python3 -m http.server` from this directory and open `http://localhost:8000`.
 
-The homepage mailing-list form posts to Kit and is styled by `styles.css`. Edit the form and its
-subscription settings in Kit; its JavaScript enhances the inline signup experience.
+The homepage and newsletter page use the same Kit form and are styled by `styles.css`. Keep both
+HTML embeds in sync when changing fields. Manage subscription settings in Kit; its JavaScript
+enhances the inline signup experience.
+
+## Contact messages (Supabase)
+
+Before publishing the contact page, complete this setup in the existing Supabase project:
+
+1. Run `supabase/contact.sql` in the SQL editor. This creates a private inbox and two functions:
+   one accepts submissions, and the other only returns messages to explicitly authorised accounts.
+2. In Authentication > Users, create Louise's email/password user. Louise should set a strong
+   password privately; do not put passwords or service-role keys in this repository. Ensure email
+   sign-in is enabled and restrict public signup if it is not needed.
+3. Copy that user's UUID from Authentication > Users. In the SQL editor, grant inbox access by
+   running `insert into public.contact_inbox_users (user_id) values ('USER_UUID');`, replacing
+   `USER_UUID` with the UUID. Never grant the browser direct access to either contact table.
+4. Open `/messages.html` and sign in as Louise. Test the contact form and confirm the message
+   appears in the inbox. Also confirm an unauthorised account cannot read messages.
+
+Messages are stored in Supabase; no email notifications are sent. The inbox requires sign-in each
+time the page is opened. Supabase Auth rate limits apply to sign-in; the public contact form has
+no CAPTCHA or application-level spam protection.
 
 ## Readers' vote & comments (Supabase)
 

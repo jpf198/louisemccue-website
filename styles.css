@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: light;
-  --sky: hsl(204, 60%, 92%);
+  --sky: #e9a1ba;
   --white: #ffffff;
   --offwhite: #f6f3f2;
   --red: #d90000;
@@ -103,6 +103,16 @@ nav a[aria-current="page"] {
 
 .text-link { font-weight: 600; }
 
+.hero .eyebrow, .intro .eyebrow, .about-content .eyebrow {
+  width: fit-content;
+  padding: 0.15rem 0.4rem;
+  background: var(--white);
+}
+.intro .text-link, .about-content .text-link, .vote-comments .text-link {
+  padding: 0.15rem 0.4rem;
+  background: var(--white);
+}
+
 .section-wrap, .page-heading, .band, .hero, .book-details, .book-teaser {
   padding: clamp(48px, 8vw, 96px) 8%;
 }
@@ -125,6 +135,8 @@ nav a[aria-current="page"] {
   background: var(--pink);
   min-height: 200px;
 }
+
+.book-mockup { display: block; width: 100%; }
 
 .cover-tagline {
   font-family: var(--heading);
@@ -164,20 +176,13 @@ nav a[aria-current="page"] {
 
 .headshot-frame {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 1.5rem;
   background: var(--offwhite);
-  border: 2px dashed var(--black);
   display: grid;
   place-items: center;
   text-align: center;
-}
-.headshot-frame::before {
-  content: "Headshot coming soon";
-  padding: 1rem;
-  font-family: var(--heading);
-  color: var(--black);
 }
 .headshot-frame img {
   position: absolute;
@@ -189,6 +194,33 @@ nav a[aria-current="page"] {
 }
 
 .teaser-bio { background: var(--white); }
+
+.contact-form, .inbox-form { max-width: 700px; }
+.contact-form label, .inbox-form label { display: block; font-weight: 600; }
+.contact-form input, .contact-form textarea, .inbox-form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid #736d6a;
+  border-radius: 0 1rem;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+.contact-form input:focus-visible, .contact-form textarea:focus-visible, .inbox-form input:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+.contact-form .button, .inbox-form .button {
+  border: 0;
+  font: 600 1rem var(--body);
+  cursor: pointer;
+}
+.contact-form .button:disabled, .inbox-form .button:disabled { opacity: 0.6; cursor: wait; }
+.form-status { margin-top: 1rem; }
+.inbox-message { margin-bottom: 1rem; padding: 1.25rem; background: var(--white); border-radius: 0 1rem; }
+.inbox-message-body { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .reader-page { min-height: 100vh; }
 

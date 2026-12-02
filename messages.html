@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Messages | Lou McCue</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Lou McCue home">Lou McCue<span>.</span></a>
+    </header>
+    <main>
+      <section class="page-heading">
+        <h1>Contact messages</h1>
+        <p>Sign in to read messages sent through the website.</p>
+      </section>
+      <section class="section-wrap">
+        <form id="login-form" class="inbox-form" method="post">
+          <p><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" required></p>
+          <p><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></p>
+          <button class="button" type="submit" disabled>Sign in</button>
+        </form>
+        <p id="inbox-status" class="form-status" role="status" aria-live="polite"></p>
+        <div id="inbox" hidden>
+          <button id="sign-out" class="button" type="button">Sign out</button>
+          <div id="messages" aria-label="Contact messages"></div>
+        </div>
+        <noscript>Please enable JavaScript to sign in and read messages.</noscript>
+      </section>
+    </main>
+    <script type="module" src="js/messages.js"></script>
+  </body>
+</html>
