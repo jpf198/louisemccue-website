@@ -2,11 +2,11 @@
 
 :root {
   color-scheme: light;
-  --sky: #e9a1ba;
+  --sky: hsl(204, 60%, 92%);
   --white: #ffffff;
   --offwhite: #f6f3f2;
-  --red: #d90000;
-  --red-dark: #a80000;
+  --red: #b0005b;
+  --red-dark: #82003f;
   --black: #110f0f;
   --pink: #ff7eb0;
   --green: #4caf50;
@@ -102,16 +102,6 @@ nav a[aria-current="page"] {
 .button:hover { background: var(--red-dark); color: var(--white); }
 
 .text-link { font-weight: 600; }
-
-.hero .eyebrow, .intro .eyebrow, .about-content .eyebrow {
-  width: fit-content;
-  padding: 0.15rem 0.4rem;
-  background: var(--white);
-}
-.intro .text-link, .about-content .text-link, .vote-comments .text-link {
-  padding: 0.15rem 0.4rem;
-  background: var(--white);
-}
 
 .section-wrap, .page-heading, .band, .hero, .book-details, .book-teaser {
   padding: clamp(48px, 8vw, 96px) 8%;
