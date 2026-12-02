@@ -16,6 +16,25 @@ The homepage and newsletter page use the same Kit form and are styled by `styles
 HTML embeds in sync when changing fields. Manage subscription settings in Kit; its JavaScript
 enhances the inline signup experience.
 
+## Paperback preorders: not ready to publish
+
+The preorder pages are drafts; do not merge or accept payments until all of these are complete:
+
+1. Set up the SumUp Online Store and a paperback product at the confirmed price. Replace the
+   preorder-page placeholder with the verified product or store URL. Confirm the checkout takes
+   payment immediately and enforces a maximum of five copies per order; do not rely on website
+   wording to enforce the limit. Confirm SumUp supports preorders and the planned dispatch window.
+2. Verify packed dimensions and weight for five books, and verify Royal Mail prices, destination
+   availability, surcharges, customs arrangements and compensation for the full order value.
+   The table is indicative online pricing for a 500 g parcel as of December 2026, not a live quote.
+   Configure each delivery zone and fee in SumUp and verify them for representative destinations,
+   multiple quantities, and collection. Confirm a suitable collection location.
+3. Finalise and publish the seller's legally required details, cancellation/return costs and
+   address, model cancellation form, and full privacy notice. Obtain appropriate legal advice,
+   including for international sales. Link these details from both the website and SumUp checkout.
+4. Perform a real end-to-end test of the checkout, payment, confirmation, cancellation/refund,
+   addresses, collection, and shipping rates before offering paid preorders.
+
 ## Contact messages (Supabase)
 
 Before publishing the contact page, complete this setup in the existing Supabase project:
