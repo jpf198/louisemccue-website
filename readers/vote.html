@@ -35,7 +35,22 @@
           <button class="button" data-choice="did">She did</button>
           <button class="button" data-choice="didnt">She didn't</button>
         </div>
-        <p id="results" class="vote-results" aria-live="polite"></p>
+        <div class="vote-results">
+          <h2 class="swingometer-heading">The readers' swingometer</h2>
+          <svg class="swingometer" viewBox="0 0 240 145" aria-hidden="true" focusable="false">
+            <path class="swingometer-did" d="M 20 120 A 100 100 0 0 1 120 20"></path>
+            <path class="swingometer-didnt" d="M 120 20 A 100 100 0 0 1 220 120"></path>
+            <g id="swingometer-needle" class="swingometer-needle" style="visibility: hidden">
+              <path d="M 120 120 L 120 35"></path>
+              <circle cx="120" cy="120" r="7"></circle>
+            </g>
+          </svg>
+          <div class="swingometer-labels" aria-hidden="true">
+            <span>She did</span>
+            <span>She didn't</span>
+          </div>
+          <p id="results" aria-live="polite">Loading the results...</p>
+        </div>
       </section>
 
       <section id="discussion" class="discussion" aria-labelledby="discussion-heading">

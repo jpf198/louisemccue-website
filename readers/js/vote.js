@@ -2,6 +2,7 @@ import { addComment, castVote, initConsent, listComments, myCommentAuthor, myVot
 
 const voteMessage = document.getElementById("msg");
 const results = document.getElementById("results");
+const needle = document.getElementById("swingometer-needle");
 const voteButtons = document.querySelectorAll("[data-choice]");
 const banner = document.getElementById("banner");
 const chatGate = document.getElementById("chat-gate");
@@ -17,7 +18,21 @@ let hasVoted = false;
 let replyParent = null;
 
 function showResults(counts) {
-  results.textContent = `She did: ${counts.did} · She didn't: ${counts.didnt}`;
+  if (!Number.isSafeInteger(counts.did) || counts.did < 0 ||
+      !Number.isSafeInteger(counts.didnt) || counts.didnt < 0) {
+    throw new Error("The vote results couldn't be displayed. Please try again.");
+  }
+  const total = counts.did + counts.didnt;
+  if (total === 0) {
+    needle.style.visibility = "hidden";
+    results.textContent = "No votes yet. Be the first to vote!";
+    return;
+  }
+  const didPercent = Math.round(counts.did / total * 100);
+  const angle = (counts.didnt / total * 160) - 80;
+  needle.setAttribute("transform", `rotate(${angle} 120 120)`);
+  needle.style.visibility = "visible";
+  results.textContent = `She did: ${didPercent}% · She didn't: ${100 - didPercent}%`;
 }
 
 function updateChatAccess() {
@@ -136,7 +151,7 @@ async function refreshVoteState() {
 }
 
 voteResults().then(showResults).catch((error) => {
-  voteMessage.textContent = error.message;
+  results.textContent = error.message;
 });
 
 initConsent(banner, (id) => {

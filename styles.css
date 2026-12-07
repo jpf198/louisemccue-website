@@ -233,7 +233,27 @@ nav a[aria-current="page"] {
 
 .consent-banner { border-left: 5px solid var(--green); }
 .consent-banner .button { margin: 0 0.5rem 0.5rem 0; }
-.consent-banner p, .vote-results { margin: 0; }
+.consent-banner p { margin: 0; }
+
+.vote-results { text-align: center; }
+.swingometer-heading { margin: 0 0 1rem; font-size: 1.35rem; }
+.swingometer { display: block; width: min(100%, 300px); margin: 0 auto; overflow: visible; }
+.swingometer-did, .swingometer-didnt {
+  fill: none;
+  stroke-width: 20;
+}
+.swingometer-did { stroke: var(--red); }
+.swingometer-didnt { stroke: var(--green); }
+.swingometer-needle { stroke: var(--black); stroke-width: 4; stroke-linecap: round; }
+.swingometer-needle circle { fill: var(--black); }
+.swingometer-labels {
+  display: flex;
+  justify-content: space-between;
+  max-width: 300px;
+  margin: 0 auto 0.75rem;
+  font-weight: 600;
+}
+.vote-results p { margin: 0; }
 
 .vote-choices {
   display: flex;
