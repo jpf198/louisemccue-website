@@ -59,6 +59,8 @@ a:focus-visible, .button:focus-visible {
 .site-footer { background: var(--black); color: var(--offwhite); }
 .site-footer a { color: var(--white); }
 .site-footer p { margin: 0; }
+.footer-social div { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.footer-social small { display: block; color: var(--offwhite); }
 
 .wordmark {
   color: var(--black);
@@ -211,6 +213,32 @@ nav a[aria-current="page"] {
 .form-status { margin-top: 1rem; }
 .inbox-message { margin-bottom: 1rem; padding: 1.25rem; background: var(--white); border-radius: 0 1rem; }
 .inbox-message-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.social-section { background: var(--white); }
+.social-platforms { display: flex; flex-wrap: wrap; gap: 1rem; }
+.social-platform {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 140px;
+  padding: 1rem;
+  border-radius: 0 1rem;
+  background: var(--offwhite);
+  font-weight: 600;
+}
+.social-icon {
+  width: 64px;
+  height: 64px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.social-icon-dot { fill: var(--white); stroke: none; }
 
 .reader-page { min-height: 100vh; }
 

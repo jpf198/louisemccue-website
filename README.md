@@ -5,16 +5,18 @@ A static author website for Louise McCue.
 - `index.html` — homepage
 - `about.html` — about Louise
 - `book.html` — debut book updates
-- `newsletter.html` — mailing list signup
-- `contact.html` — contact form
+- `stay-in-touch.html` — contact form and mailing list signup
 - `messages.html` — private contact-message inbox
 - `styles.css` — shared responsive styles
 
 To preview locally, run `python3 -m http.server` from this directory and open `http://localhost:8000`.
 
-The homepage and newsletter page use the same Kit form and are styled by `styles.css`. Keep both
+The homepage and stay-in-touch page use the same Kit form and are styled by `styles.css`. Keep both
 HTML embeds in sync when changing fields. Manage subscription settings in Kit; its JavaScript
 enhances the inline signup experience.
+
+The stay-in-touch page and footer list TikTok, Instagram and Facebook as coming soon. Add links
+when Lou's profile URLs are available, keeping the footer consistent across pages.
 
 ## Contact messages (Supabase)
 
