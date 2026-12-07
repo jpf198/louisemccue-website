@@ -36,32 +36,38 @@
           <button class="button" data-choice="didnt">She didn't</button>
         </div>
         <p id="results" class="vote-results" aria-live="polite"></p>
-        <p class="vote-comments"><a class="text-link" href="comments.html">Read and leave comments <span aria-hidden="true">→</span></a></p>
-        <script type="module">
-          import { castVote, voteResults, myVote, initConsent } from "./js/api.js";
-          const msg = document.getElementById("msg");
-          const results = document.getElementById("results");
-          const buttons = document.querySelectorAll("[data-choice]");
-          let voter = null;
-          const show = (r) => { results.textContent = `She did: ${r.did} · She didn't: ${r.didnt}`; };
-          voteResults().then(show).catch((e) => { msg.textContent = e.message; });
-          initConsent(document.getElementById("banner"), async (id) => {
-            voter = id;
-            buttons.forEach((b) => { b.disabled = !id; });
-            if (!id) { msg.textContent = "Accept the cookie to cast your vote."; return; }
-            msg.textContent = "";
-            try {
-              const prev = await myVote(id);
-              if (prev) msg.textContent = "You voted: " + (prev === "did" ? "She did" : "She didn't") + ". You can change your vote.";
-            } catch (e) { /* ignore */ }
-          });
-          buttons.forEach((b) => b.addEventListener("click", async () => {
-            if (!voter) return;
-            try { show(await castVote(voter, b.dataset.choice)); msg.textContent = "Thanks, your vote is in."; }
-            catch (e) { msg.textContent = e.message; }
-          }));
-        </script>
       </section>
+
+      <section id="discussion" class="discussion" aria-labelledby="discussion-heading">
+        <div class="discussion-heading">
+          <p class="eyebrow">The readers' room</p>
+          <h2 id="discussion-heading">Join the conversation</h2>
+          <p>Read what other readers think. Cast your vote above to comment or reply.</p>
+        </div>
+        <p id="chat-gate" class="chat-gate" role="status" aria-live="polite">Vote above to join the conversation or reply.</p>
+        <form id="form" class="chat-form" hidden>
+          <p id="replying-to" class="replying-to" hidden></p>
+          <button id="cancel-reply" class="text-link cancel-reply" type="button" hidden>Cancel reply</button>
+          <p>
+            <label for="author">Name</label>
+            <input id="author" name="author" maxlength="60" aria-describedby="author-help" required>
+            <small id="author-help">Your name is saved after your first post and cannot be changed while this cookie is kept.</small>
+          </p>
+          <p>
+            <label for="body">Your comment</label>
+            <textarea id="body" name="body" maxlength="1000" rows="3" required></textarea>
+          </p>
+          <button class="button" type="submit">Post comment</button>
+        </form>
+        <p id="chat-msg" class="reader-message" role="status" aria-live="polite"></p>
+        <div id="list" class="chat-list" aria-label="Reader comments" aria-live="polite"></div>
+      </section>
+      <script type="module" src="./js/vote.js"></script>
     </main>
+    <footer class="site-footer">
+      <a class="wordmark" href="../index.html">Lou McCue<span>.</span></a>
+      <p>Thank you for stopping by.</p>
+      <span>© Lou McCue</span>
+    </footer>
   </body>
 </html>

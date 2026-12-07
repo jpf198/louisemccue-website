@@ -32,10 +32,11 @@ async function rpc(fn, args) {
 
 export const voteResults = () => rpc("vote_results");
 export const myVote = (id) => rpc("my_vote", { p_voter: id });
+export const myCommentAuthor = (id) => rpc("my_comment_author", { p_voter: id });
 export const castVote = (id, choice) => rpc("cast_vote", { p_voter: id, p_choice: choice });
 export const listComments = () => rpc("list_comments");
-export const addComment = (id, author, body) =>
-  rpc("add_comment", { p_voter: id, p_author: author, p_body: body });
+export const addComment = (id, author, body, parentId = null) =>
+  rpc("add_comment", { p_voter: id, p_author: author, p_body: body, p_parent_id: parentId });
 
 // Shows a cookie prompt unless already accepted or declined this session.
 // Calls onChange(voterId|null) on load and whenever the choice changes.

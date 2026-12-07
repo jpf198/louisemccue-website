@@ -254,7 +254,69 @@ nav a[aria-current="page"] {
 }
 
 .reader-message { min-height: 1.55em; margin: 0; }
-.vote-comments { margin: 0; }
+
+.discussion {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) 8%;
+  border-top: 1px solid rgb(17 15 15 / 20%);
+}
+
+.discussion-heading { margin-bottom: 2rem; }
+.discussion-heading h2 { margin-bottom: 0.4em; }
+.discussion-heading p:last-child { margin-bottom: 0; }
+
+.chat-gate {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid var(--green);
+  background: var(--offwhite);
+}
+
+.chat-form {
+  margin: 0 0 2rem;
+  padding: 1.25rem;
+  border-radius: 0 1rem;
+  background: var(--white);
+}
+
+.chat-form label { display: block; font-weight: 600; }
+.chat-form input, .chat-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid #736d6a;
+  border-radius: 0 1rem;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.chat-form input:focus-visible, .chat-form textarea:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+.chat-form input:read-only { background: var(--offwhite); }
+
+.chat-form .button, .chat-reply, .cancel-reply {
+  border: 0;
+  font: 600 1rem var(--body);
+  cursor: pointer;
+}
+
+.chat-form .button:disabled { opacity: 0.6; cursor: wait; }
+.replying-to { margin-bottom: 0.4rem; font-weight: 600; }
+.cancel-reply { margin: 0 0 1rem; padding: 0; background: none; }
+.chat-list { display: grid; gap: 1rem; }
+.chat-message { padding: 1.25rem; border-radius: 0 1rem; background: var(--white); }
+.chat-message-header { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; justify-content: space-between; }
+.chat-message-header time { color: #514b49; font-size: 0.85rem; }
+.chat-message-body { margin: 0.75rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-reply { padding: 0; background: none; color: var(--red); }
+.chat-reply:hover { background: none; color: var(--red-dark); text-decoration: underline; }
+.chat-replies { display: grid; gap: 0.75rem; margin: 1rem 0 0 1.5rem; padding-left: 1rem; border-left: 3px solid var(--pink); }
 
 .kit-signup-form {
   max-width: 700px;
@@ -330,6 +392,7 @@ nav a[aria-current="page"] {
   .site-header, .site-footer { flex-direction: column; align-items: flex-start; }
   .vote-choices { flex-direction: column; }
   .vote-choices .button { width: 100%; }
+  .chat-replies { margin-left: 0.5rem; padding-left: 0.65rem; }
   .kit-signup-form .formkit-fields { grid-template-columns: 1fr; }
   .kit-signup-form .formkit-submit { grid-column: auto; }
 }

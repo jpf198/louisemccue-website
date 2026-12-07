@@ -10,7 +10,7 @@ insert into votes (voter_id, choice) values
   ('00000000-0000-0000-0000-000000000003', 'didnt')
 on conflict (voter_id) do nothing;
 
-insert into comments (voter_id, author, body, approved) values
-  ('00000000-0000-0000-0000-000000000001', 'Sample reader', 'Sample comment: I am absolutely certain she did.', true),
-  ('00000000-0000-0000-0000-000000000003', 'Another reader', 'Sample comment: no chance. Not Ruben.', true),
-  ('00000000-0000-0000-0000-000000000002', 'Pending reader', 'Sample unapproved comment, hidden until approved = true.', false);
+insert into comments (voter_id, author, body) values
+  ('00000000-0000-0000-0000-000000000001', 'Sample reader', 'Sample comment: I am absolutely certain she did.'),
+  ('00000000-0000-0000-0000-000000000003', 'Another reader', 'Sample comment: no chance. Not Ruben.'),
+  ('00000000-0000-0000-0000-000000000002', 'Another reader', 'Sample comment: I am still thinking it over.');

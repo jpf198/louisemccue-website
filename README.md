@@ -37,19 +37,28 @@ no CAPTCHA or application-level spam protection.
 
 ## Readers' vote & comments (Supabase)
 
-Hidden pages at `/readers/vote.html` and `/readers/comments.html` are reached via the QR code/link
-printed in the book. They are not linked from the site, are `noindex`, and are disallowed in `robots.txt`.
-There is no per-visitor code: anyone with the link can view.
+The hidden readers' room at `/readers/vote.html` is reached via the QR code/link printed in the book.
+It is not linked from the site, is `noindex`, and is disallowed in `robots.txt`. The old
+`/readers/comments.html` URL redirects to the conversation. There is no per-visitor code: anyone
+with the link can view.
 
-- Visitors see a cookie prompt. If they decline, they can only see the vote counts and approved comments.
-- If they accept, a random `reader_id` cookie (1 year) is stored. It identifies them for voting (one vote each,
-  changeable) and commenting, and they are not asked again.
+- Visitors can read the vote counts and full comment history without accepting cookies. They must accept
+  to vote, and must have voted to post a comment or reply. Votes can be changed.
+- If they accept, a random `reader_id` cookie (1 year) is stored and they are not asked again.
+- Comments and replies appear immediately, newest first; replies are nested under their parent comment.
+- A reader's first posting name is locked for subsequent comments while their cookie is retained.
+  For existing readers who used different names, their earliest comment determines the name.
 
 Setup:
 1. Create a free Supabase project and run `supabase/schema.sql` in the SQL editor.
 2. Put the project URL and anon key in `readers/js/config.js` (both are public values).
 3. Optionally run `supabase/seed.sql` for sample votes/comments (delete queries are in the file).
-4. Moderate comments in the Table Editor: new comments have `approved = false`; set to `true` to publish.
+
+For an existing Supabase project, run `supabase/readers-chat-migration.sql`,
+`supabase/readers-chat-live-comments-migration.sql`, and `supabase/readers-chat-name-migration.sql`
+in that order. The second migration removes the old approval field, makes all existing comments
+visible, and returns the complete thread history. The third locks each reader's posting name.
+Do not re-run `schema.sql` on an existing project.
 
 RLS is enabled with no policies, so the browser can only use the functions in the schema. The cookie id
 is client-generated, so this is deterrence against casual repeat voting, not strong protection.
