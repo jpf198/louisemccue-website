@@ -102,6 +102,12 @@ nav a[aria-current="page"] {
 .button:hover { background: var(--red-dark); color: var(--white); }
 
 .text-link { font-weight: 600; }
+.book-teaser .button + .text-link { display: inline-block; margin: 0.75rem 0 0 1rem; }
+.preorder-content { max-width: 900px; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; background: var(--white); }
+.table-wrap caption { text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
+.table-wrap th, .table-wrap td { padding: 0.75rem; border: 1px solid #736d6a; text-align: left; }
 
 .section-wrap, .page-heading, .band, .hero, .book-details, .book-teaser {
   padding: clamp(48px, 8vw, 96px) 8%;
