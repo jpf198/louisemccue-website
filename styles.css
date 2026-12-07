@@ -214,7 +214,13 @@ nav a[aria-current="page"] {
 .inbox-message { margin-bottom: 1rem; padding: 1.25rem; background: var(--white); border-radius: 0 1rem; }
 .inbox-message-body { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-.social-section { background: var(--white); }
+.stay-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 452px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.stay-heading .page-lead { margin-bottom: 0; }
 .social-platforms { display: flex; flex-wrap: wrap; gap: 1rem; }
 .social-platform {
   display: grid;
@@ -223,9 +229,10 @@ nav a[aria-current="page"] {
   width: 140px;
   padding: 1rem;
   border-radius: 0 1rem;
-  background: var(--offwhite);
+  background: var(--white);
   font-weight: 600;
 }
+.social-status { display: block; margin-top: 0.75rem; }
 .social-icon {
   width: 64px;
   height: 64px;
@@ -239,6 +246,10 @@ nav a[aria-current="page"] {
   stroke-linejoin: round;
 }
 .social-icon-dot { fill: var(--white); stroke: none; }
+
+@media (max-width: 900px) {
+  .stay-heading { grid-template-columns: 1fr; }
+}
 
 .reader-page { min-height: 100vh; }
 
