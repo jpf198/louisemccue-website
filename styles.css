@@ -102,6 +102,14 @@ nav a[aria-current="page"] {
   transition: background 0.2s;
 }
 .button:hover { background: var(--red-dark); color: var(--white); }
+.button.preorder-disabled {
+  border: 0;
+  background: #665a60;
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: not-allowed;
+}
 
 .text-link { font-weight: 600; }
 
