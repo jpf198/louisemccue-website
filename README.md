@@ -15,8 +15,8 @@ The homepage and stay-in-touch page use the same Kit form and are styled by `sty
 HTML embeds in sync when changing fields. Manage subscription settings in Kit; its JavaScript
 enhances the inline signup experience.
 
-The stay-in-touch page and footer list TikTok, Instagram and Facebook as coming soon. Add links
-when Lou's profile URLs are available, keeping the footer consistent across pages.
+The stay-in-touch page and footer link to Lou's TikTok, Instagram and Facebook profiles. Keep
+the links consistent across pages.
 
 ## Contact messages (Supabase)
 

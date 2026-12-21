@@ -59,8 +59,7 @@ a:focus-visible, .button:focus-visible {
 .site-footer { background: var(--black); color: var(--offwhite); }
 .site-footer a { color: var(--white); }
 .site-footer p { margin: 0; }
-.footer-social div { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.footer-social small { display: block; color: var(--offwhite); }
+.footer-social div { display: flex; gap: clamp(0.5rem, 3vw, 1rem); }
 
 .wordmark {
   color: var(--black);
@@ -239,8 +238,9 @@ nav a[aria-current="page"] {
   border-radius: 0 1rem;
   background: var(--white);
   font-weight: 600;
+  text-decoration: none;
 }
-.social-status { display: block; margin-top: 0.75rem; }
+.social-platform:hover { background: var(--sky); }
 .social-icon {
   width: 64px;
   height: 64px;
